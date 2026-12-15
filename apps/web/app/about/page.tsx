@@ -23,11 +23,7 @@ const tools = [
     ".NET 8",
     "SQL Server: mapeamento, auditoria e consulta somente leitura, com autenticação Windows.",
   ],
-  [
-    "McpPostgres",
-    ".NET 8",
-    "PostgreSQL: mapeamento, auditoria e consulta somente leitura.",
-  ],
+  ["McpPostgres", ".NET 8", "PostgreSQL: mapeamento, auditoria e consulta somente leitura."],
   [
     "McpKubernetes",
     ".NET 8",
@@ -143,8 +139,8 @@ export default function AboutPage() {
       <section className="section">
         <h2>Ferramentas abertas</h2>
         <p className="lede">
-          Servidores MCP publicados no NuGet, em .NET 8. Leitura onde o risco pede limite.
-          A credencial fica no ambiente de quem usa.
+          Servidores MCP publicados no NuGet, em .NET 8. Leitura onde o risco pede limite. A
+          credencial fica no ambiente de quem usa.
         </p>
         <div className="grid-3 tool-grid">
           {tools.map(([title, runtime, detail]) => (
