@@ -44,10 +44,10 @@ export const patternCatalog: readonly PatternSummary[] = [
   {
     slug: "cqrs",
     title: "CQRS",
-    summary: "Separa o modelo usado para alterar o estado do modelo usado para consultar.",
+    summary: "Separa o modelo que altera o estado do modelo que responde à consulta.",
     category: "Modelo",
     complexity: "Avançado",
-    status: "planned",
+    status: "available",
     language: "pt-BR",
   },
   {

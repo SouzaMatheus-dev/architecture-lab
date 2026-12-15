@@ -12,6 +12,7 @@ describe("published pattern contract", () => {
       "transactional-outbox",
       "transactional-inbox",
       "saga",
+      "cqrs",
     ]);
     for (const summary of planned) {
       const page = getPatternPage(summary.slug);
@@ -27,7 +28,10 @@ describe("published pattern contract", () => {
       expect(pattern?.article.flow.paragraphs.length).toBeGreaterThan(0);
       expect(pattern?.contrast.problem.length).toBeGreaterThan(0);
       expect(pattern?.contrast.aim.length).toBeGreaterThan(0);
-      expect(pattern?.modes.map((mode) => mode.role).sort()).toEqual(["baseline", "pattern"]);
+      const roles = pattern?.modes.map((mode) => mode.role) ?? [];
+      expect(roles.filter((role) => role === "baseline")).toHaveLength(1);
+      expect(roles.filter((role) => role === "pattern").length).toBeGreaterThan(0);
+      expect(roles.every((role) => role === "baseline" || role === "pattern")).toBe(true);
       expect(pattern?.article.exercise.length).toBeGreaterThanOrEqual(4);
       for (const item of pattern?.article.exercise ?? []) {
         expect(item.question.length).toBeGreaterThan(0);
@@ -78,6 +82,14 @@ describe("published pattern contract", () => {
     for (const summary of published) {
       const pattern = getAvailablePattern(summary.slug);
       const baseline = pattern?.modes.find((mode) => mode.role === "baseline");
+      if (summary.slug === "cqrs") {
+        expect(baseline?.splitOrders, summary.slug).toBeNull();
+        expect(baseline?.definition.failures, summary.slug).toHaveLength(0);
+        for (const mode of pattern?.modes.filter((item) => item.role === "pattern") ?? []) {
+          expect(mode.splitOrders).toBeNull();
+        }
+        continue;
+      }
       expect(baseline?.splitOrders, summary.slug).toHaveLength(2);
       const failureIds = baseline?.definition.failures.map((failure) => failure.id) ?? [];
       for (const failureId of baseline?.splitOrders ?? []) {
@@ -94,6 +106,21 @@ describe("published pattern contract", () => {
     expect(pattern?.contrast.problem).toContain("efeito sem o processo");
     expect(pattern?.contrast.problem).toContain("processo sem o efeito");
     expect(pattern?.contrast.aim).toContain("compensação");
+    const cqrs = getAvailablePattern("cqrs");
+    expect(cqrs?.modes.map((mode) => mode.id)).toEqual([
+      "shared-model",
+      "same-database",
+      "async-projection",
+    ]);
+    expect(cqrs?.contrast.problem).toContain("mesmo modelo");
+    expect(cqrs?.contrast.aim).toContain("não muda o estado");
+    expect(cqrs?.article.accuracy.items.join(" ")).toContain("Event Sourcing");
+    expect(cqrs?.article.related?.map((item) => item.href)).toEqual([
+      "/patterns/transactional-outbox",
+      "/patterns/transactional-inbox",
+      "/patterns/saga",
+      "/patterns/event-sourcing",
+    ]);
     const retry = getPatternPage("retry");
     expect(retry?.status).toBe("planned");
     if (retry?.status === "planned") {

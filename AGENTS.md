@@ -47,6 +47,7 @@ O MVP é uma aplicação web estática e interativa. Não adicionar autenticaç�
 - O exemplo .NET deve usar a mesma transação local para o pedido e a mensagem. O dispatcher simplificado deve dizer o que falta para produção.
 - No caminho sem o padrão, as duas ordens da operação partida ficam visíveis. No Outbox: pedido sem evento e evento sem pedido. No Inbox: efeito repetido e ack sem efeito. Na Saga: efeito sem o processo e processo sem o efeito.
 - A Saga não torna o processo exatamente uma vez nem isolado. A compensação é outro passo local, e também pode falhar. O participante precisa reconhecer uma repetição.
+- O CQRS separa o modelo que altera o estado do modelo que responde à consulta. Ele não exige outro banco, fila, microsserviço, MediatR nem Event Sourcing. CQS separa métodos; CQRS separa modelos. No mesmo banco, a consulta pode ver o commit. A defasagem aparece quando a projeção é assíncrona. O modelo compartilhado permanece um caminho suficiente e não recebe falha inventada. Na projeção, a escrita pode já estar confirmada enquanto a consulta devolve o estado anterior. Duplicidade, ordem e reconstrução não vêm com o padrão: um acumulador repete o efeito, um evento incremental atrasado pode regredir a leitura, e a tabela de entrega não é um event store.
 - Cada laboratório mostra, no cenário, o problema do caminho sem o padrão e o que o padrão quer melhorar. As duas frases permanecem visíveis. A marca "Em tela" indica qual caminho o diagrama está percorrendo.
 
 ## Interface
@@ -64,8 +65,8 @@ O MVP é uma aplicação web estática e interativa. Não adicionar autenticaç�
 - O percurso mostra a trilha inteira, sem rolagem horizontal. Cada etapa é um botão com o nome. A frase da etapa atual fica numa faixa abaixo da trilha, na largura da página, com uma marca que permanece. O número distingue o que já passou, a etapa atual e o que vem depois.
 - A seção "Como ler a simulação" fica antes do laboratório, em toda página de padrão, inclusive na página planejada, com os mesmos quatro passos da home. O texto de abertura usa a largura da página. Os quatro passos ficam numa faixa abaixo. A página planejada diz que a simulação ainda não existe.
 - Cada troca de etapa destaca o painel ao lado do diagrama. O destaque traz o número da etapa e uma marca persistente. A animação some quando o usuário pede menos movimento.
-- Cada padrão publicado tem um conjunto de exercícios. As questões cobrem o que o padrão não garante e as duas ordens da operação partida. Cada questão é numerada e abre a própria resposta.
-- O caminho sem o padrão declara as duas falhas da operação partida. O teste do catálogo lê essa declaração em todo módulo disponível.
+- Cada padrão publicado tem um conjunto de exercícios. As questões cobrem o que o padrão não garante. Nos módulos de operação partida, cobrem também as duas ordens. Cada questão é numerada e abre a própria resposta.
+- Outbox, Inbox e Saga declaram, no caminho sem o padrão, as duas falhas da operação partida. O teste do catálogo lê essa declaração nesses módulos. O CQRS pode publicar mais de um caminho com o padrão quando as garantias diferem. O modelo compartilhado não declara falha inventada.
 - Catálogo e home ligam cada padrão, inclusive o planejado, à própria página. A home mostra a lista inteira. No catálogo, o título da página é seguido pelos títulos dos módulos, sem pular nível.
 - O botão de copiar exemplo inclui o nome do arquivo. O zoom do diagrama fala português: Ampliar, Reduzir e Ajustar à tela.
 - A página inexistente usa o título "Página não encontrada".
@@ -103,4 +104,4 @@ Cada publicação gera uma GitHub Release com tag `vX.Y.Z`. As notas dizem o que
 
 ## Conclusão
 
-O motor está pronto para outro padrão quando Saga, CQRS ou Circuit Breaker puderem ser adicionados como nova definição e novo conteúdo, sem reescrever estados, controles ou o diagrama.
+O motor recebe outro padrão como nova definição e novo conteúdo, sem reescrever estados, controles ou o diagrama. Outbox, Inbox, Saga e CQRS já entram assim.

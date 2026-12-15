@@ -15,7 +15,7 @@ export default function HomePage() {
           <p className="lede">
             O Architecture Lab percorre um fluxo real, pausa em cada evento e mostra o que uma falha
             deixa para trás. Os módulos completos de consistência são o Transactional Outbox, o
-            Transactional Inbox e a Saga.
+            Transactional Inbox e a Saga. O CQRS separa a escrita da leitura.
           </p>
           <div className="actions">
             <Link className="button" href="/patterns/transactional-outbox">
@@ -26,6 +26,9 @@ export default function HomePage() {
             </Link>
             <Link className="button secondary" href="/patterns/saga">
               Abrir a Saga
+            </Link>
+            <Link className="button secondary" href="/patterns/cqrs">
+              Abrir o CQRS
             </Link>
           </div>
         </div>

@@ -20,11 +20,11 @@ Trabalho de especialista sênior em design, frontend, UX e backend. O aluno vê 
 - A troca de etapa destaca o painel Agora com o número da etapa e uma marca persistente. Menos movimento tira a animação.
 - A aresta acesa segue o evento da etapa, da origem para o destino, saindo do lado do nó que aponta para o destino. Cada caminho tem o próprio desenho, e a coordenada de cada nó fica no conteúdo desse caminho. Um segundo participante de uma corrida é um nó próprio, e o primeiro permanece visível.
 - Controles e opções de cenário mostram ponteiro e o mesmo hover.
-- O caminho sem o padrão mostra as duas ordens da operação partida.
+- No Outbox, na Inbox e na Saga, o caminho sem o padrão mostra as duas ordens da operação partida. No CQRS, o modelo compartilhado permanece um caminho suficiente e não recebe falha inventada.
 - O cenário mostra o problema e o que queremos melhorar. "Em tela" marca o caminho do diagrama.
 - Exercícios são um conjunto numerado, com resposta individual. Cobrem o que o padrão não garante.
 - Espaço e setas não disparam a simulação com o foco num controle. Catálogo e home ligam todos os padrões. Copiar nomeia o arquivo. O zoom do diagrama está em português.
 
 ## Precisão
 
-Não afirmar entrega exatamente uma vez. O ack do broker fica fora da transação local. Na Saga, a compensação é outro passo local. Texto do aluno em português do Brasil. Identificadores em inglês.
+Não afirmar entrega exatamente uma vez. O ack do broker fica fora da transação local. Na Saga, a compensação é outro passo local. O CQRS separa modelos e não exige outro banco, fila nem Event Sourcing. A defasagem aparece na projeção assíncrona. Texto do aluno em português do Brasil. Identificadores em inglês.

@@ -1,4 +1,5 @@
 import type { AvailablePattern } from "@architecture-lab/content";
+import Link from "next/link";
 import { CodeSample } from "./code-sample";
 import { Exercise } from "./exercise";
 
@@ -84,6 +85,20 @@ export function PatternArticle({ pattern }: { pattern: AvailablePattern }) {
           ))}
         </ul>
       </section>
+
+      {article.related ? (
+        <section className="article-section" id="padroes-vizinhos">
+          <h2>Padrões vizinhos</h2>
+          <ul>
+            {article.related.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+                {`: ${item.detail}`}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <Exercise items={article.exercise} />
     </div>
