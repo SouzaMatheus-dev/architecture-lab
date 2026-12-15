@@ -17,7 +17,7 @@ const STEPS = [
   {
     label: "Registros",
     title: "O que ficou gravado",
-    text: "As tabelas provam o efeito: pedido, mensagem, cobrança ou ack.",
+    text: "As tabelas provam o efeito: pedido, mensagem, cobrança, ack ou consulta.",
   },
 ] as const;
 

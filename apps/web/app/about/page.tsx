@@ -160,7 +160,8 @@ export default function AboutPage() {
             <h3>Conteúdo</h3>
             <p>
               O texto nomeia o problema, o custo e o que o padrão não garante. Outbox e Inbox não
-              entregam exatamente uma vez.
+              entregam exatamente uma vez. O CQRS separa a escrita da leitura e não exige outro
+              banco.
             </p>
           </article>
           <article className="panel">

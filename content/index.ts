@@ -1,6 +1,17 @@
 import type { SimulationDefinition } from "@architecture-lab/simulation-engine";
 import { getPatternSummary } from "./catalog";
 import type { PatternSummary } from "./catalog";
+import { cqrsArticle } from "./patterns/cqrs/article";
+import {
+  asyncLayout as cqrsAsyncLayout,
+  sameLayout as cqrsSameLayout,
+  sharedLayout as cqrsSharedLayout,
+} from "./patterns/cqrs/diagram";
+import {
+  asyncProjectionSimulation,
+  sameDatabaseSimulation,
+  sharedModelSimulation,
+} from "./patterns/cqrs/simulation";
 import { sagaArticle } from "./patterns/saga/article";
 import {
   naiveLayout as sagaNaiveLayout,
@@ -33,6 +44,7 @@ export { createOrderSource, dispatcherSource, transactionalOutboxArticle };
 export { transactionalInboxArticle, withInboxSimulation, withoutInboxSimulation };
 export { withOutboxSimulation, withoutOutboxSimulation };
 export { sagaArticle, withSagaSimulation, withoutSagaSimulation };
+export { asyncProjectionSimulation, cqrsArticle, sameDatabaseSimulation, sharedModelSimulation };
 
 export interface PatternWriteup {
   problem: { id: string; title: string; paragraphs: readonly string[] };
@@ -51,6 +63,7 @@ export interface PatternWriteup {
     files: readonly { filename: string; source: string }[];
   };
   accuracy: { id: string; title: string; items: readonly string[] };
+  related?: readonly { href: string; label: string; detail: string }[];
   exercise: readonly { question: string; answer: string }[];
 }
 
@@ -178,6 +191,47 @@ const available: Record<string, AvailablePattern> = {
         definition: withoutSagaSimulation,
         layout: sagaNaiveLayout,
         splitOrders: ["payment-without-process", "process-without-effect"] as const,
+      },
+    ],
+  },
+  cqrs: {
+    summary: requiredSummary("cqrs"),
+    article: cqrsArticle,
+    contrast: {
+      problem:
+        "Comando e consulta usam o mesmo modelo do pedido. A tela recebe a mesma forma que a regra grava. Isso basta quando as duas necessidades coincidem.",
+      aim: "O comando altera o pedido e concentra a regra. A consulta lê uma visão própria e não muda o estado.",
+    },
+    modes: [
+      {
+        id: "shared-model",
+        label: "Modelo compartilhado",
+        role: "baseline",
+        limitNote:
+          "Esta é uma simulação no navegador. O modelo compartilhado confirma a aprovação e a consulta lê essa mesma linha. Ele não separa a forma da tela da forma do comando.",
+        definition: sharedModelSimulation,
+        layout: cqrsSharedLayout,
+        splitOrders: null,
+      },
+      {
+        id: "same-database",
+        label: "CQRS no mesmo banco",
+        role: "pattern",
+        limitNote:
+          "Esta é uma simulação no navegador. O comando e a consulta são modelos diferentes no mesmo banco. O resumo entra na mesma transação do pedido, então a consulta vê o commit. CQRS não exige outro banco nem fila.",
+        definition: sameDatabaseSimulation,
+        layout: cqrsSameLayout,
+        splitOrders: null,
+      },
+      {
+        id: "async-projection",
+        label: "CQRS com projeção",
+        role: "pattern",
+        limitNote:
+          "Esta é uma simulação no navegador. A projeção assíncrona pode deixar a consulta atrás da escrita. CQRS não entrega o evento, não ordena a fila e não torna o processamento exatamente uma vez.",
+        definition: asyncProjectionSimulation,
+        layout: cqrsAsyncLayout,
+        splitOrders: null,
       },
     ],
   },

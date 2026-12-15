@@ -1,0 +1,9 @@
+{
+  "slug": "cqrs",
+  "title": "CQRS",
+  "summary": "Separa o modelo que altera o estado do modelo que responde à consulta.",
+  "category": "Modelo",
+  "complexity": "Avançado",
+  "status": "available",
+  "language": "pt-BR"
+}
