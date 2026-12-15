@@ -24,6 +24,11 @@ const tools = [
     "SQL Server: mapeamento, auditoria e consulta somente leitura, com autenticação Windows.",
   ],
   [
+    "McpPostgres",
+    ".NET 8",
+    "PostgreSQL: mapeamento, auditoria e consulta somente leitura.",
+  ],
+  [
     "McpKubernetes",
     ".NET 8",
     "Kubernetes somente leitura, via API nativa, Rancher ou Dashboard. Sem apply, delete ou exec.",
@@ -34,9 +39,9 @@ const tools = [
     "Cria notebooks e envia documentação ao NotebookLM com a sessão Google de quem usa.",
   ],
   [
-    "McpGuardWatch",
-    ".NET 10",
-    "Logs, métricas, Kubernetes, APM, banco, SIEM e saúde do GuardWatch, somente leitura, com login LDAP.",
+    "McpSonarQube",
+    ".NET 8",
+    "SonarQube e SonarCloud somente leitura: análise, Quality Gate, issues e hotspots. O pacote não guarda token.",
   ],
   [
     "McpApplicationInsights",
@@ -79,7 +84,7 @@ export default function AboutPage() {
           <span>anos em sistemas, entrega e times</span>
         </article>
         <article>
-          <strong>6</strong>
+          <strong>7</strong>
           <span>pacotes abertos na comunidade</span>
         </article>
         <article>
@@ -138,7 +143,7 @@ export default function AboutPage() {
       <section className="section">
         <h2>Ferramentas abertas</h2>
         <p className="lede">
-          Servidores MCP publicados no NuGet, em .NET 8 e .NET 10. Leitura onde o risco pede limite.
+          Servidores MCP publicados no NuGet, em .NET 8. Leitura onde o risco pede limite.
           A credencial fica no ambiente de quem usa.
         </p>
         <div className="grid-3 tool-grid">
