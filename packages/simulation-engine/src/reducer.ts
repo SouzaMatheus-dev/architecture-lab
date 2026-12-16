@@ -64,21 +64,24 @@ export function projectFrame(
   definition: SimulationDefinition,
   frames: readonly FrameDefinition[],
   stepIndex: number,
+  activeFailureId: string | null = null,
 ): SimulationFrame {
   if (stepIndex < -1 || stepIndex >= frames.length) {
     throw new SimulationError(`Step ${stepIndex} is outside the active script.`);
   }
 
   if (stepIndex === -1) {
+    const failure = activeFailureId ? findFailure(definition, activeFailureId) : undefined;
+    const initial = failure?.initial ?? definition.initial;
     return {
       index: -1,
-      title: definition.initial.title,
-      narrative: definition.initial.narrative,
+      title: initial.title,
+      narrative: initial.narrative,
       event: null,
-      components: definition.initial.components,
+      components: initial.components,
       activeEdgeIds: [],
-      tables: definition.initial.tables,
-      notes: definition.initial.notes,
+      tables: initial.tables,
+      notes: initial.notes,
     };
   }
 
@@ -193,9 +196,9 @@ export function getSnapshot(
   state: SimulationRunState,
 ): ControllerSnapshot {
   const frames = resolveFrames(definition, state.activeFailureId);
-  const frame = projectFrame(definition, frames, state.stepIndex);
+  const frame = projectFrame(definition, frames, state.stepIndex, state.activeFailureId);
   const history = frames.slice(0, Math.max(state.stepIndex + 1, 0)).map((_, index) => {
-    return projectFrame(definition, frames, index);
+    return projectFrame(definition, frames, index, state.activeFailureId);
   });
   const failure = state.activeFailureId
     ? findFailure(definition, state.activeFailureId)

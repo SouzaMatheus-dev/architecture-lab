@@ -79,6 +79,16 @@ export const patternCatalog: readonly PatternSummary[] = [
     language: "pt-BR",
   },
   {
+    slug: "dlq-evento-invalido",
+    title: "DLQ para evento inválido",
+    summary:
+      "Isola mensagens com erro permanente de validação fora do fluxo principal, preservando diagnóstico.",
+    category: "Mensageria",
+    complexity: "Introdutório",
+    status: "available",
+    language: "pt-BR",
+  },
+  {
     slug: "cache-aside",
     title: "Cache-Aside",
     summary:

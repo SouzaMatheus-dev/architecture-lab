@@ -12,6 +12,12 @@ import {
   sameDatabaseSimulation,
   sharedModelSimulation,
 } from "./patterns/cqrs/simulation";
+import { dlqArticle } from "./patterns/dlq-evento-invalido/article";
+import {
+  naiveLayout as dlqNaiveLayout,
+  withLayout as dlqWithLayout,
+} from "./patterns/dlq-evento-invalido/diagram";
+import { withDlqSimulation, withoutDlqSimulation } from "./patterns/dlq-evento-invalido/simulation";
 import { sagaArticle } from "./patterns/saga/article";
 import {
   naiveLayout as sagaNaiveLayout,
@@ -45,6 +51,7 @@ export { transactionalInboxArticle, withInboxSimulation, withoutInboxSimulation 
 export { withOutboxSimulation, withoutOutboxSimulation };
 export { sagaArticle, withSagaSimulation, withoutSagaSimulation };
 export { asyncProjectionSimulation, cqrsArticle, sameDatabaseSimulation, sharedModelSimulation };
+export { dlqArticle, withDlqSimulation, withoutDlqSimulation };
 
 export interface PatternWriteup {
   problem: { id: string; title: string; paragraphs: readonly string[] };
@@ -231,6 +238,37 @@ const available: Record<string, AvailablePattern> = {
           "Esta é uma simulação no navegador. A projeção assíncrona pode deixar a consulta atrás da escrita. CQRS não entrega o evento, não ordena a fila e não torna o processamento exatamente uma vez.",
         definition: asyncProjectionSimulation,
         layout: cqrsAsyncLayout,
+        splitOrders: null,
+      },
+    ],
+  },
+  "dlq-evento-invalido": {
+    summary: requiredSummary("dlq-evento-invalido"),
+    article: dlqArticle,
+    contrast: {
+      problem:
+        "Uma mensagem com contrato incompatível falha na validação e permanece na frente da fila. O restante do lote não avança.",
+      aim: "Encaminhar o erro permanente para uma DLQ, preservar payload e motivo, e continuar com as mensagens válidas.",
+    },
+    modes: [
+      {
+        id: "without-dlq",
+        label: "Sem DLQ",
+        role: "baseline",
+        limitNote:
+          "Esta é uma simulação no navegador. Sem rota de isolamento, a cabeça da fila bloqueia o consumidor. Retries não corrigem um schema incompatível.",
+        definition: withoutDlqSimulation,
+        layout: dlqNaiveLayout,
+        splitOrders: null,
+      },
+      {
+        id: "with-dlq",
+        label: "Com DLQ",
+        role: "pattern",
+        limitNote:
+          "Esta é uma simulação no navegador. A DLQ tira o evento inválido do fluxo principal numa transação local. Com broker externo, defina a confirmação do encaminhamento e da mensagem original.",
+        definition: withDlqSimulation,
+        layout: dlqWithLayout,
         splitOrders: null,
       },
     ],

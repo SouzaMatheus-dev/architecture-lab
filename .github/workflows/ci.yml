@@ -22,6 +22,18 @@ jobs:
       - run: corepack pnpm test
       - run: corepack pnpm build
 
+  dotnet-dlq-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet restore examples/DlqEventoInvalido/DlqEventoInvalido.csproj
+      - run: |
+          dotnet run --project examples/DlqEventoInvalido/DlqEventoInvalido.csproj -- normal
+          dotnet run --project examples/DlqEventoInvalido/DlqEventoInvalido.csproj -- contrato-incompativel
+
   e2e:
     runs-on: ubuntu-latest
     steps:
