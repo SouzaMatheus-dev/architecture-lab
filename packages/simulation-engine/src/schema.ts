@@ -65,12 +65,21 @@ export const frameDefinitionSchema = z.object({
   notes: z.array(z.string().min(1)).default([]),
 });
 
+export const simulationInitialSchema = z.object({
+  title: z.string().min(1),
+  narrative: z.string().min(1),
+  components: z.array(componentSnapshotSchema).min(1),
+  tables: z.record(z.array(tableRowSchema)),
+  notes: z.array(z.string().min(1)).default([]),
+});
+
 export const failureScenarioSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   description: z.string().min(1),
   lesson: z.string().min(1),
   frames: z.array(frameDefinitionSchema).min(1),
+  initial: simulationInitialSchema.optional(),
 });
 
 export const simulationDefinitionSchema = z
@@ -82,13 +91,7 @@ export const simulationDefinitionSchema = z
     nodes: z.array(diagramNodeSchema).min(1),
     edges: z.array(diagramEdgeSchema),
     tables: z.array(tableSchema),
-    initial: z.object({
-      title: z.string().min(1),
-      narrative: z.string().min(1),
-      components: z.array(componentSnapshotSchema).min(1),
-      tables: z.record(z.array(tableRowSchema)),
-      notes: z.array(z.string().min(1)).default([]),
-    }),
+    initial: simulationInitialSchema,
     frames: z.array(frameDefinitionSchema).min(1),
     failures: z.array(failureScenarioSchema),
   })

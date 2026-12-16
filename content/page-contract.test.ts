@@ -13,6 +13,7 @@ describe("published pattern contract", () => {
       "transactional-inbox",
       "saga",
       "cqrs",
+      "dlq-evento-invalido",
     ]);
     for (const summary of planned) {
       const page = getPatternPage(summary.slug);
@@ -82,9 +83,11 @@ describe("published pattern contract", () => {
     for (const summary of published) {
       const pattern = getAvailablePattern(summary.slug);
       const baseline = pattern?.modes.find((mode) => mode.role === "baseline");
-      if (summary.slug === "cqrs") {
+      if (summary.slug === "cqrs" || summary.slug === "dlq-evento-invalido") {
         expect(baseline?.splitOrders, summary.slug).toBeNull();
-        expect(baseline?.definition.failures, summary.slug).toHaveLength(0);
+        if (summary.slug === "cqrs") {
+          expect(baseline?.definition.failures, summary.slug).toHaveLength(0);
+        }
         for (const mode of pattern?.modes.filter((item) => item.role === "pattern") ?? []) {
           expect(mode.splitOrders).toBeNull();
         }

@@ -28,7 +28,9 @@
       "**/playwright-report",
       "**/test-results",
       "pnpm-lock.yaml",
-      "next-env.d.ts"
+      "next-env.d.ts",
+      "**/obj",
+      "**/bin"
     ]
   }
 }
